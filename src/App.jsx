@@ -5,6 +5,7 @@ import QueHago from './pages/QueHago';
 import QuienSoy from './pages/QuienSoy';
 import Contact from './pages/Contact';
 import About from './sections/About';
+import Compra from './pages/Compra';
 import './styles/main.css';
 import Footer from './layouts/Footer';
 
@@ -26,6 +27,8 @@ export default function App() {
     page = <QueHago />;
   } else if (route === '/quien-soy') {
     page = <QuienSoy />;
+  } else if (route === '/comprar') {
+    page = <Compra />;
   } else if (route === '/contacto') {
     page = <Contact />;
   } else {

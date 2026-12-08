@@ -28,7 +28,7 @@ export default function Home() {
         </p>
 
         <div className="home-actions">
-          <Button href="#comprar" variant="primary">Contrátame →</Button>
+          <Button href="#/comprar" variant="primary">Contrátame →</Button>
           
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section id="comprar">
+      <section>
         <div className="home-cta">
           <h2 className="home-h2">¿Listo para crecer?</h2>
           <p className="home-cta-sub">

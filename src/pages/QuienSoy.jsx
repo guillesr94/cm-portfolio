@@ -13,7 +13,7 @@ export default function QuienSoy() {
           Quién <span className="home-accent">soy</span>
         </h1>
         <p className="home-hero-sub">
-          Más que una community manager, soy tu aliado estratégico en el mundo digital.
+          Más que un community manager, soy tu aliado estratégico en el mundo digital.
         </p>
       </section>
 
