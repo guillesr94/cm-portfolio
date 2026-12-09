@@ -2,9 +2,9 @@ import { useState } from 'react';
 import Button from '../components/Button';
 
 // TODO: Completa con tus datos de https://dashboard.emailjs.com
-const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
-const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID = 'service_3qeztco';
+const EMAILJS_TEMPLATE_ID = 'template_p9rw05e';
+const EMAILJS_PUBLIC_KEY = 'evuzOEJ-V2nt9JktH';
 
 const EMAIL = 'contacto.guille.digital@gmail.com';
 

@@ -302,14 +302,25 @@ section {
 .plans-header p { color: var(--gris); }
 .plans-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 20rem));
+  justify-content: center;
   gap: 1.5rem;
   max-width: 72rem;
   margin: 0 auto;
 }
 @media (min-width: 768px) {
-  .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .plans-grid { gap: 2rem; }
   .plans { padding: 4rem 2rem; }
+}
+.plans .btn {
+  background: var(--azul);
+  color: var(--blanco);
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+.plans .btn:hover {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  opacity: 1;
 }
 .plans-badge {
   position: absolute;
