@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import Button from '../components/Button';
-import { enviarEmail, enviarAutoRespuesta } from '../services/emailService';
 
 const plans = [
   {
@@ -55,31 +53,6 @@ const cardStyle = (featured) => ({
 });
 
 export default function Compra() {
-  const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus('sending');
-    try {
-      const templateParams = {
-        from_name: form.nombre,
-        from_email: form.email,
-        message: form.mensaje,
-      };
-      await enviarEmail(templateParams);
-      await enviarAutoRespuesta(templateParams);
-      setStatus('sent');
-      setForm({ nombre: '', email: '', mensaje: '' });
-    } catch {
-      setStatus('error');
-    }
-  };
-
   return (
     <section id="comprar" style={{ background: 'var(--gris-claro)' }}>
       {/* Sección de Planes y Precios */}
@@ -177,59 +150,12 @@ export default function Compra() {
           </p>
         </div>
 
-        <form className="home-card contact-form" style={{ maxWidth: '40rem', margin: '3rem auto 0' }} onSubmit={handleSubmit}>
-          <div className="plans-header" style={{ marginBottom: '1.5rem' }}>
-            <h3 style={{ color: 'var(--azul)', marginBottom: '0.5rem' }}>¿Tenés dudas sobre los planes?</h3>
-            <p>Escribime y te ayudo a elegir.</p>
-          </div>
-          <div className="contact-field">
-            <label htmlFor="nombre">Nombre</label>
-            <input
-              id="nombre"
-              name="nombre"
-              type="text"
-              required
-              value={form.nombre}
-              onChange={handleChange}
-              placeholder="Tu nombre"
-            />
-          </div>
-          <div className="contact-field">
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              value={form.email}
-              onChange={handleChange}
-              placeholder="tu@email.com"
-            />
-          </div>
-          <div className="contact-field">
-            <label htmlFor="mensaje">Mensaje</label>
-            <textarea
-              id="mensaje"
-              name="mensaje"
-              required
-              rows="5"
-              value={form.mensaje}
-              onChange={handleChange}
-              placeholder="Contame qué necesitás..."
-            />
-          </div>
-          <Button variant="primary" type="submit">
-            {status === 'sending' ? 'Enviando...' : 'Enviar consulta'}
+        <div className="plans-header" style={{ maxWidth: '40rem', margin: '3rem auto 0' }}>
+          <h3>¿Tenés dudas o querés consultar algo antes de contratar?</h3>
+          <Button variant="primary" href="#/contacto">
+            Contacto
           </Button>
-          {status === 'sent' && (
-            <p className="contact-status">Mensaje enviado correctamente</p>
-          )}
-          {status === 'error' && (
-            <p className="contact-status contact-status-error">
-              Hubo un error al enviar. Probá de nuevo o escribiname por Instagram.
-            </p>
-          )}
-        </form>
+        </div>
 
         <p className="plans-footer">
           ¿Tenés dudas? <a href="#/contacto">Contactame</a> y te ayudo a elegir.

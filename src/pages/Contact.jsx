@@ -46,8 +46,8 @@ export default function Contact() {
           template_id: EMAILJS_TEMPLATE_ID,
           user_id: EMAILJS_PUBLIC_KEY,
           template_params: {
-            from_name: form.name,
-            reply_to: form.email,
+            to_email: form.email,
+            name: form.name,
             message: form.message,
           },
         }),
