@@ -7,6 +7,7 @@ body {
   color: var(--azul);
   background: var(--blanco);
   line-height: 1.6;
+  padding-top: 4rem;
 }
 
 section {
@@ -339,7 +340,7 @@ section {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 1.15rem;
   color: #334155;
   margin-bottom: 0.75rem;
 }
@@ -400,7 +401,7 @@ section {
   gap: 0.6rem;
   color: var(--azul);
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.15rem;
   padding: 0.35rem 0.75rem;
   border-radius: 8px;
   transition: background 0.2s, color 0.2s;

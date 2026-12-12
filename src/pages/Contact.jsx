@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import Button from '../components/Button';
 
-// TODO: Completa con tus datos de https://dashboard.emailjs.com
+
 const EMAILJS_SERVICE_ID = 'service_3qeztco';
 const EMAILJS_TEMPLATE_ID = 'template_p9rw05e';
 const EMAILJS_PUBLIC_KEY = 'evuzOEJ-V2nt9JktH';
+const EMAILJS_TEMPLATE_MIO_ID = 'template_tayluss';
 
 const EMAIL = 'contacto.guille.digital@gmail.com';
 
@@ -53,6 +54,24 @@ export default function Contact() {
         }),
       });
       if (!res.ok) throw new Error(await res.text());
+
+      // ENVÍO 2: Notificación a mí (NUEVO - debajo del existente)
+      const res2 = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_MIO_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            from_name: form.name,
+            from_email: form.email,
+            message: form.message,
+          },
+        }),
+      });
+      if (!res2.ok) throw new Error(await res2.text());
+
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
     } catch {

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Button from '../components/Button';
 
 const plans = [
@@ -53,6 +54,10 @@ const cardStyle = (featured) => ({
 });
 
 export default function Compra() {
+  useEffect(() => {
+    document.getElementById('planes-precios')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
   return (
     <section id="comprar" style={{ background: 'var(--gris-claro)' }}>
       {/* Sección de Planes y Precios */}
@@ -62,25 +67,25 @@ export default function Compra() {
           <p>Soluciones flexibles para hacer crecer tu marca y organizar tu gestión.</p>
         </div>
 
-        <div className="plans-grid">
+        <div className="plans-grid" id="planes-precios">
           {plans.map((plan) => (
             <div key={plan.name} style={cardStyle(plan.featured)}>
               {plan.featured && <span className="plans-badge">MÁS ELEGIDO</span>}
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <h3 style={{ color: 'var(--azul)', marginBottom: '0.5rem' }}>{plan.name}</h3>
-                <p style={{ color: 'var(--gris)', fontSize: '0.9rem', marginBottom: '1rem' }}>{plan.subtitle}</p>
+                <h3 style={{ color: 'var(--azul)', marginBottom: '0.5rem', fontSize: '1.5rem' }}>{plan.name}</h3>
+                <p style={{ color: 'var(--gris)', fontSize: '1.2rem', marginBottom: '1rem' }}>{plan.subtitle}</p>
                 <div style={{ marginBottom: '1rem' }}>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--azul)' }}>{plan.price}</span>
-                  <span style={{ color: 'var(--gris)', fontSize: '0.85rem' }}> {plan.period}</span>
+                  <span style={{ fontSize: '2.2rem', fontWeight: 'bold', color: 'var(--azul)' }}>{plan.price}</span>
+                  <span style={{ color: 'var(--gris)', fontSize: '1.15rem' }}> {plan.period}</span>
                   {plan.extra && (
                     <>
                       <br />
-                      <span style={{ color: 'var(--naranja)', fontWeight: 600, fontSize: '1.1rem' }}>{plan.extra}</span>
+                      <span style={{ color: 'var(--naranja)', fontWeight: 600, fontSize: '1.45rem' }}>{plan.extra}</span>
                     </>
                   )}
                 </div>
-                <p style={{ color: 'var(--gris)', fontSize: '0.8rem', fontStyle: 'italic' }}>{plan.note}</p>
+                <p style={{ color: 'var(--gris)', fontSize: '1.1rem', fontStyle: 'italic' }}>{plan.note}</p>
               </div>
 
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 2rem', flexGrow: 1 }}>
